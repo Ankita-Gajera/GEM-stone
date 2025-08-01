@@ -1,0 +1,88 @@
+You are to build my asset-backed gemstone NFT app in a 10-step process. At each step, provide only the code for that step, with clear instructions and comments. Each step should be fully functional and visually polished, with high-quality UI, animations, and detailed information. I will copy and paste each step into Replit, test it, and only then move to the next step. Make sure each step builds on the previous one. Use React (with Vite or Create React App), Tailwind CSS (or Material UI), and Framer Motion for animations. Do not skip any steps.
+
+Step 1: Build a visually stunning landing page
+Create a landing page with a modern, luxury-inspired design.
+
+Include a hero section with animation, app name, tagline, and a “Get Started” button.
+
+Add animated gemstone or NFT visuals (SVG or Lottie).
+
+Use Tailwind CSS (or Material UI) for styling and Framer Motion for entrance animations.
+
+The page must be responsive and visually impressive.
+
+After you complete and test Step 1, prompt for Step 2:
+
+Step 2: Add user authentication and dashboard
+Implement sign-up/login with email (or simulated wallet login for demo).
+
+After login, show a dashboard with user info and navigation to features.
+
+Animate transitions between login and dashboard.
+
+Use placeholder user data for now.
+
+Continue this process, requesting each step in sequence:
+
+Step 3: Gemstone submission and AI authentication simulation
+Add a form for users to upload gemstone images and enter details.
+
+Simulate AI grading with a loading animation, then display a detailed grading report (use mock data).
+
+Animate the grading result reveal.
+
+Step 4: NFT minting simulation and asset management
+Allow users to “mint” an NFT for their graded gemstone (simulate on frontend).
+
+Show a visually rich NFT card with gemstone image, grading, and ownership info.
+
+Add NFT cards to a user’s collection/dashboard with smooth animations.
+
+Step 5: Marketplace browsing and listing
+Create a marketplace page to browse all NFTs (mock data).
+
+Add filters (type, price, grade) and animated transitions between views.
+
+Allow users to list their NFTs for sale (simulate listing).
+
+Step 6: Live auction and storefront preview
+Add a live auction component (mocked for demo) with animated countdowns and bid updates.
+
+Let users create a virtual storefront to display their NFTs, with animated gallery effects.
+
+Step 7: Jewelry designer and AR/3D preview
+Integrate a jewelry designer tool: let users select gemstones and settings, then preview in 3D or AR (use a 3D viewer library, e.g., react-three-fiber).
+
+Animate jewelry assembly and transitions.
+
+Step 8: Utility token dashboard and staking simulation
+Add a dashboard for viewing utility token balance and staking options.
+
+Simulate staking/unstaking with animated progress and reward updates.
+
+Show how staking affects loan eligibility and fee discounts.
+
+Step 9: Loan program and NFT-backed loan simulation
+Implement a UI for instant NFT-backed loan offers (simulate logic).
+
+Let users take a loan, showing collateral and repayment progress with animations.
+
+Step 10: Game developer portal, academy, and arcade preview
+Add a page for the “Classified Rare Gemstone Heist” game developer partnership, with a contact form.
+
+Preview the academy (sample course UI) and arcade (mini-game or spin-to-win demo).
+
+Animate transitions and highlight the $100,000 NFT giveaway.
+
+Instructions for Each Step:
+
+At each step, provide only the code and instructions for that step.
+
+Ensure all visuals and animations are high quality and responsive.
+
+Include comments and testing instructions.
+
+Wait for confirmation before proceeding to the next step.
+
+Begin with Step 1.
+When ready for the next step, I will prompt: “Continue to Step 2,” and so on, until all 10 steps are complete

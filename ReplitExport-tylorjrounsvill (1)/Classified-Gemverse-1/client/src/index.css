@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Settings and scaling CSS variables */
+:root {
+  --text-scale: 1;
+}
+
+/* Font scale classes */
+.text-scale-small {
+  font-size: calc(12px * var(--text-scale));
+}
+
+.text-scale-medium {
+  font-size: calc(14px * var(--text-scale));
+}
+
+.text-scale-large {
+  font-size: calc(16px * var(--text-scale));
+}
+
+.text-scale-xl {
+  font-size: calc(18px * var(--text-scale));
+}
+
+/* View mode classes */
+.view-mode-basic .advanced-only {
+  display: none;
+}
+
+.view-mode-basic .basic-hidden {
+  display: block;
+}
+
+.view-mode-advanced .basic-only {
+  display: none;
+}
+
+/* Compact mode */
+.compact-mode {
+  --spacing-multiplier: 0.75;
+}
+
+.compact-mode .p-4 {
+  padding: calc(1rem * var(--spacing-multiplier));
+}
+
+.compact-mode .p-6 {
+  padding: calc(1.5rem * var(--spacing-multiplier));
+}
+
+.compact-mode .p-8 {
+  padding: calc(2rem * var(--spacing-multiplier));
+}
+
+.compact-mode .space-y-4 > * + * {
+  margin-top: calc(1rem * var(--spacing-multiplier));
+}
+
+.compact-mode .space-y-6 > * + * {
+  margin-top: calc(1.5rem * var(--spacing-multiplier));
+}
+
+/* High contrast mode */
+.high-contrast {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --muted: 0 0% 10%;
+  --muted-foreground: 0 0% 80%;
+  --card: 0 0% 5%;
+  --card-foreground: 0 0% 100%;
+  --border: 0 0% 30%;
+  --primary: 270 100% 80%;
+  --accent: 180 100% 60%;
+}
+
+/* No animations */
+.no-animations *,
+.no-animations *::before,
+.no-animations *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Base styles with scaling */
+body {
+  font-size: calc(14px * var(--text-scale));
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-size: calc(1em * var(--text-scale));
+}
+
+/* Responsive text scaling */
+@media (max-width: 768px) {
+  :root {
+    --text-scale: calc(var(--text-scale) * 0.9);
+  }
+}
+
+:root {
+  --text-scale: 1;
+  --background: 220 10% 4%;
+  --foreground: 220 10% 95%;
+  --muted: 220 8% 8%;
+  --muted-foreground: 220 5% 65%;
+  --popover: 220 10% 6%;
+  --popover-foreground: 220 10% 95%;
+  --card: 220 8% 6%;
+  --card-foreground: 220 10% 95%;
+  --border: 220 8% 15%;
+  --input: 220 8% 15%;
+  --primary: 262 100% 68%;
+  --primary-foreground: 220 10% 5%;
+  --secondary: 220 8% 12%;
+  --secondary-foreground: 220 10% 90%;
+  --accent: 171 100% 48%;
+  --accent-foreground: 220 10% 5%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --ring: 262 100% 68%;
+  --radius: 0.75rem;
+}
+
+/* Font scale classes */
+.text-scale-small {
+  font-size: calc(12px * var(--text-scale));
+}
+
+.text-scale-medium {
+  font-size: calc(14px * var(--text-scale));
+}
+
+.text-scale-large {
+  font-size: calc(16px * var(--text-scale));
+}
+
+.text-scale-xl {
+  font-size: calc(18px * var(--text-scale));
+}
+
+/* View mode classes */
+.view-mode-basic .advanced-only {
+  display: none;
+}
+
+.view-mode-basic .basic-hidden {
+  display: block;
+}
+
+.view-mode-advanced .basic-only {
+  display: none;
+}
+
+/* Compact mode */
+.compact-mode {
+  --spacing-multiplier: 0.75;
+}
+
+.compact-mode .p-4 {
+  padding: calc(1rem * var(--spacing-multiplier));
+}
+
+.compact-mode .p-6 {
+  padding: calc(1.5rem * var(--spacing-multiplier));
+}
+
+.compact-mode .p-8 {
+  padding: calc(2rem * var(--spacing-multiplier));
+}
+
+.compact-mode .space-y-4 > * + * {
+  margin-top: calc(1rem * var(--spacing-multiplier));
+}
+
+.compact-mode .space-y-6 > * + * {
+  margin-top: calc(1.5rem * var(--spacing-multiplier));
+}
+
+/* High contrast mode */
+.high-contrast {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --muted: 0 0% 10%;
+  --muted-foreground: 0 0% 80%;
+  --card: 0 0% 5%;
+  --card-foreground: 0 0% 100%;
+  --border: 0 0% 30%;
+  --primary: 270 100% 80%;
+  --accent: 180 100% 60%;
+}
+
+/* No animations */
+.no-animations *,
+.no-animations *::before,
+.no-animations *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Base styles with scaling */
+* {
+  font-size: calc(1em * var(--text-scale));
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: calc(14px * var(--text-scale));
+}
+
+.font-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Responsive text scaling */
+@media (max-width: 768px) {
+  :root {
+    --text-scale: calc(var(--text-scale) * 0.9);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

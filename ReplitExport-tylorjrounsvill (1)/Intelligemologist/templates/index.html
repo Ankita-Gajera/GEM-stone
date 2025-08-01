@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Gemstone Image - Gemstone AI Analysis{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="content-wrapper p-5">
+                <!-- Header -->
+                <div class="text-center mb-5">
+                    <h1 class="display-4 fw-bold text-primary mb-3">
+                        <i data-feather="diamond" class="me-3"></i>
+                        AI-Powered Gemstone Analysis
+                    </h1>
+                    <p class="lead text-muted">
+                        Upload high-resolution gemstone images for advanced inclusion detection, 
+                        synthetic classification, and treatment analysis using cutting-edge computer vision.
+                    </p>
+                </div>
+
+                <!-- Upload Form -->
+                <form id="upload-form" method="POST" action="{{ url_for('upload_file') }}" enctype="multipart/form-data">
+                    <div id="upload-area" class="upload-area mb-4">
+                        <div class="upload-icon">
+                            <i data-feather="upload-cloud"></i>
+                        </div>
+                        <h4 class="mb-3">Drop your gemstone image here</h4>
+                        <p class="text-muted mb-3">or click to browse files</p>
+                        
+                        <div class="file-input-wrapper">
+                            <input type="file" id="file-input" name="file" accept="image/*" required>
+                            <label for="file-input" class="file-input-label">
+                                <i data-feather="folder" class="me-2"></i>
+                                Choose File
+                            </label>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <small class="text-muted">
+                                Supported formats: JPEG, PNG, TIFF, BMP • Maximum size: 16MB
+                            </small>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Image Preview -->
+                <div id="preview-container" class="text-center mb-4" style="display: none;">
+                    <img id="image-preview" class="img-fluid rounded" style="max-height: 300px;">
+                </div>
+
+                <!-- Features Section -->
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-4">
+                        <div class="result-card card h-100 p-4 text-center">
+                            <div class="result-icon inclusions mx-auto">
+                                <i data-feather="search"></i>
+                            </div>
+                            <h5 class="card-title">Inclusion Detection</h5>
+                            <p class="card-text text-muted">
+                                Advanced YOLOv8-based detection of crystal inclusions, fluid inclusions, 
+                                needles, cavities, and fractures with precise bounding boxes.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="result-card card h-100 p-4 text-center">
+                            <div class="result-icon synthetic mx-auto">
+                                <i data-feather="cpu"></i>
+                            </div>
+                            <h5 class="card-title">Synthetic Classification</h5>
+                            <p class="card-text text-muted">
+                                AI-powered analysis to distinguish between natural and synthetic gemstones 
+                                based on growth patterns and structural characteristics.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 mb-4">
+                        <div class="result-card card h-100 p-4 text-center">
+                            <div class="result-icon treatment mx-auto">
+                                <i data-feather="zap"></i>
+                            </div>
+                            <h5 class="card-title">Treatment Detection</h5>
+                            <p class="card-text text-muted">
+                                Identify signs of heat treatment, irradiation, filling, and other 
+                                enhancement processes through color and structure analysis.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Requirements Section -->
+                <div class="alert alert-info mt-4">
+                    <h6 class="alert-heading">
+                        <i data-feather="info" class="me-2"></i>
+                        For Best Results
+                    </h6>
+                    <ul class="mb-0">
+                        <li>Use high-resolution images (minimum 800x600 pixels)</li>
+                        <li>Ensure good lighting and focus</li>
+                        <li>Clean the gemstone surface before photographing</li>
+                        <li>Use macro lens for detailed inclusion capture</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const fileInput = document.getElementById('file-input');
+    const previewContainer = document.getElementById('preview-container');
+    const imagePreview = document.getElementById('image-preview');
+    
+    fileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imagePreview.src = e.target.result;
+                previewContainer.style.display = 'block';
+                previewContainer.scrollIntoView({ behavior: 'smooth' });
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,48 @@
+Replace the existing gemstone calculator on my website with a new, advanced gemstone calculator that includes a perfect gemstone color picker. The new tool should have the following features:
+
+Three-Dimensional Color Picker:
+
+Users can select hue, tone (lightness/darkness), and saturation (intensity) using an intuitive interface.
+
+Each color selection displays a realistic gemstone rendering, not just a flat swatch.
+
+Include popular trade color names (e.g., “pigeon’s blood,” “royal blue”) and standard gemological codes.
+
+Gemstone Database Integration:
+
+Users can select a gemstone type (e.g., sapphire, ruby, emerald) and see available color ranges for each.
+
+Display typical value ranges, rarity, and relevant gem data for the selected color and type.
+
+Interactive Features:
+
+Allow users to upload a photo or use a digital eyedropper to match real gemstone colors.
+
+Provide side-by-side color comparisons and save favorite color selections.
+
+Instantly update the gemstone’s estimated value and carat weight based on user inputs.
+
+API-Ready and Customizable:
+
+The calculator should be modular and easy to update with new gemstone types, color standards, or pricing data.
+
+Support integration with external APIs for live gemstone pricing, astrological suggestions, or inventory management if needed.
+
+User Experience:
+
+Ensure the color picker is accessible, mobile-friendly, and visually appealing.
+
+Include tooltips or info icons explaining color grading terms (hue, tone, saturation).
+
+Provide both a digital interface and an option to print color charts with calibration instructions for accuracy.
+
+Sample Implementation Reference:
+
+For the color picker UI, consider using or customizing a modern component such as Shoelace’s <sl-color-picker> with support for HEX, RGBA, and HSLA values, and realistic gem previews.
+
+For gemstone data and valuation, reference tools like vCalc’s Jeweler’s Calculator or integrate APIs for gemstone suggestions and pricing.
+
+Goal:
+Deliver a visually rich, accurate, and interactive gemstone calculator that sets a new standard for color grading and valuation on my website.
+
+This prompt ensures your developer or AI tool will replace your old calculator

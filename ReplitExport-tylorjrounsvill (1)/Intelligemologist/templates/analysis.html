@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results - {{ analysis.original_filename }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Analysis Data for JavaScript -->
+    <div id="analysis-data" data-analysis-id="{{ analysis.id }}" style="display: none;"></div>
+    
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="mb-1">
+                        <i data-feather="eye" class="me-2"></i>
+                        Analysis Results
+                    </h2>
+                    <p class="text-muted mb-0">{{ analysis.original_filename }}</p>
+                </div>
+                <div>
+                    <a href="{{ url_for('index') }}" class="btn btn-outline-primary">
+                        <i data-feather="upload" class="me-2"></i>
+                        Analyze Another
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Image Viewer -->
+        <div class="col-lg-8 mb-4">
+            <div class="analysis-container">
+                <div class="card-header bg-dark text-white p-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i data-feather="image" class="me-2"></i>
+                            Gemstone Image with Detections
+                        </h5>
+                        <div>
+                            <button id="reset-zoom" class="btn btn-sm btn-outline-light">
+                                <i data-feather="minimize-2" class="me-1"></i>
+                                Reset Zoom
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="image-container" class="image-viewer position-relative">
+                    <img id="analysis-image" 
+                         src="{{ url_for('uploaded_file', filename=analysis.filename) }}" 
+                         alt="Analyzed gemstone" 
+                         class="img-fluid"
+                         style="cursor: grab; transition: transform 0.3s ease;">
+                </div>
+                
+                <div class="card-footer text-muted p-3">
+                    <small>
+                        <i data-feather="info" class="me-1"></i>
+                        Use mouse wheel to zoom, click and drag to pan. Click on detected inclusions for details.
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="col-lg-4">
+            <!-- Summary Card -->
+            <div class="result-card card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i data-feather="bar-chart-2" class="me-2"></i>
+                        Analysis Summary
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-12 mb-3">
+                            <div class="result-icon inclusions mx-auto mb-2">
+                                <i data-feather="search"></i>
+                            </div>
+                            <h3 id="inclusion-count" class="mb-1">
+                                {{ analysis.inclusions_detected or 0 }}
+                            </h3>
+                            <small class="text-muted">Inclusions Detected</small>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Overall Confidence</label>
+                        <div id="overall-confidence" class="confidence-bar">
+                            <div class="confidence-fill" style="width: {{ (analysis.confidence_score * 100) if analysis.confidence_score else 0 }}%"></div>
+                        </div>
+                        <small class="text-muted">{{ "%.1f"|format((analysis.confidence_score * 100) if analysis.confidence_score else 0) }}%</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Classification Results -->
+            <div class="result-card card mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">
+                        <i data-feather="layers" class="me-2"></i>
+                        Classification Results
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <!-- Synthetic vs Natural -->
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold">Origin:</span>
+                            <span id="synthetic-result" class="badge {{ 'bg-warning' if analysis.is_synthetic else 'bg-success' }}">
+                                {{ 'Synthetic' if analysis.is_synthetic else 'Natural' }}
+                            </span>
+                        </div>
+                        <div id="synthetic-confidence" class="confidence-bar">
+                            <div class="confidence-fill" style="width: {{ (analysis.synthetic_confidence * 100) if analysis.synthetic_confidence else 0 }}%"></div>
+                        </div>
+                        <small class="text-muted">Confidence: {{ "%.1f"|format((analysis.synthetic_confidence * 100) if analysis.synthetic_confidence else 0) }}%</small>
+                    </div>
+
+                    <!-- Treatment Detection -->
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="fw-bold">Treatment:</span>
+                            <span id="treatment-result" class="badge {{ 'bg-warning' if analysis.treatment_detected else 'bg-success' }}">
+                                {{ 'Treated' if analysis.treatment_detected else 'Untreated' }}
+                            </span>
+                        </div>
+                        <div id="treatment-confidence" class="confidence-bar">
+                            <div class="confidence-fill" style="width: {{ (analysis.treatment_confidence * 100) if analysis.treatment_confidence else 0 }}%"></div>
+                        </div>
+                        <small class="text-muted">Confidence: {{ "%.1f"|format((analysis.treatment_confidence * 100) if analysis.treatment_confidence else 0) }}%</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detection Legend -->
+            <div class="result-card card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">
+                        <i data-feather="tag" class="me-2"></i>
+                        Detection Legend
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="detection-legend">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="detection-sample detection-crystal me-2" style="width: 20px; height: 15px; border: 2px solid;"></div>
+                            <small>Crystal Inclusions</small>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="detection-sample detection-fluid me-2" style="width: 20px; height: 15px; border: 2px solid;"></div>
+                            <small>Fluid Inclusions</small>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="detection-sample detection-needle me-2" style="width: 20px; height: 15px; border: 2px solid;"></div>
+                            <small>Needle Inclusions</small>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="detection-sample detection-cavity me-2" style="width: 20px; height: 15px; border: 2px solid;"></div>
+                            <small>Cavities</small>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="detection-sample detection-fracture me-2" style="width: 20px; height: 15px; border: 2px solid;"></div>
+                            <small>Fractures</small>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="detection-sample detection-blemish me-2" style="width: 20px; height: 15px; border: 2px solid;"></div>
+                            <small>Surface Blemishes</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Metadata -->
+            <div class="result-card card">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">
+                        <i data-feather="file-text" class="me-2"></i>
+                        Analysis Details
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-2">
+                        <div class="col-sm-5">
+                            <strong>Uploaded:</strong>
+                        </div>
+                        <div class="col-sm-7">
+                            <small>{{ analysis.upload_time.strftime('%Y-%m-%d %H:%M') }}</small>
+                        </div>
+                    </div>
+                    {% if analysis.analysis_time %}
+                    <div class="row mb-2">
+                        <div class="col-sm-5">
+                            <strong>Analyzed:</strong>
+                        </div>
+                        <div class="col-sm-7">
+                            <small>{{ analysis.analysis_time.strftime('%Y-%m-%d %H:%M') }}</small>
+                        </div>
+                    </div>
+                    {% endif %}
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <strong>File ID:</strong>
+                        </div>
+                        <div class="col-sm-7">
+                            <small class="font-monospace">{{ analysis.id }}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Show detection details in modal
+document.addEventListener('click', function(e) {
+    if (e.target.closest('.detection-overlay')) {
+        const overlay = e.target.closest('.detection-overlay');
+        const className = overlay.className;
+        
+        // Extract detection type from class
+        const detectionType = className.match(/detection-(\w+)/)?.[1] || 'unknown';
+        
+        // Update modal content
+        document.getElementById('detection-type').textContent = detectionType.replace('_', ' ');
+        document.getElementById('detection-description').textContent = getInclusionTypeDescription(detectionType + '_inclusion');
+        
+        // Show modal
+        const modal = new bootstrap.Modal(document.getElementById('detection-modal'));
+        modal.show();
+    }
+});
+</script>
+{% endblock %}
